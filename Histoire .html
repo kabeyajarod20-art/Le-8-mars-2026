@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Histoire du 8 Mars</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: 'Segoe UI', sans-serif;
+}
+
+body{
+    background:linear-gradient(135deg,#ff4e8b,#8e44ad);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    text-align:center;
+    color:white;
+    overflow:hidden;
+    padding:20px;
+}
+
+.container{
+    max-width:700px;
+    z-index:2;
+}
+
+h1{
+    margin-bottom:20px;
+}
+
+#story{
+    font-size:18px;
+    margin-bottom:30px;
+    min-height:140px;
+}
+
+button{
+    padding:12px 25px;
+    border:none;
+    border-radius:30px;
+    font-size:18px;
+    cursor:pointer;
+    background:white;
+    color:#8e44ad;
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+/* Animation fleurs */
+.flower{
+    position:absolute;
+    top:-50px;
+    font-size:24px;
+    animation:fall linear infinite;
+    opacity:0.8;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+    }
+}
+
+@media(max-width:600px){
+    #story{ font-size:16px; }
+    button{ font-size:16px; }
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+    <h1>🌸 L'Histoire d'Amina 🌸</h1>
+    <div id="story"></div>
+    <button onclick="nextParagraph()">Suivant ➡</button>
+</div>
+
+<script>
+
+const paragraphs = [
+
+"Je m'appelle Amina. Je suis née dans un petit village où les filles n'allaient pas toujours à l'école.",
+
+"Depuis mon enfance, je rêvais de devenir médecin pour aider les autres, même si beaucoup disaient que ce n'était pas pour les filles.",
+
+"Chaque jour, je marchais plusieurs kilomètres pour aller à l'école, déterminée à construire mon avenir.",
+
+"J'ai rencontré des obstacles, des doutes, et parfois même du découragement... mais je n'ai jamais abandonné.",
+
+"Aujourd'hui, je suis devenue une femme forte, indépendante et fière de mon parcours.",
+
+"Mon histoire est celle de millions de femmes à travers le monde qui se battent pour leurs droits et leurs rêves.",
+
+"En ce 8 mars, célébrons le courage, la force et la beauté de toutes les femmes. 💜"
+];
+
+let index = 0;
+let typing = false;
+
+/* Animation texte lettre par lettre */
+function typeWriter(text, i = 0){
+    if(i < text.length){
+        document.getElementById("story").innerHTML += text.charAt(i);
+        setTimeout(()=> typeWriter(text, i + 1), 30);
+    }else{
+        typing = false;
+    }
+}
+
+function nextParagraph(){
+    if(typing) return;
+
+    if(index < paragraphs.length){
+        typing = true;
+        document.getElementById("story").innerHTML = "";
+        typeWriter(paragraphs[index]);
+        index++;
+    }else{
+        document.querySelector("button").innerHTML = "Fin 🌸";
+        document.querySelector("button").disabled = true;
+    }
+}
+
+/* Fleurs roses animées */
+function createFlower(){
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (4 + Math.random() * 4) + "s";
+    flower.style.fontSize = (20 + Math.random() * 25) + "px";
+
+    document.body.appendChild(flower);
+
+    setTimeout(()=>{
+        flower.remove();
+    },8000);
+}
+
+setInterval(createFlower,400);
+
+</script>
+
+</body>
+</html>
